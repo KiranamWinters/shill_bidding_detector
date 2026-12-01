@@ -6,6 +6,7 @@ moved or cloned anywhere without editing code.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # --------------------------------------------------------------------------- #
@@ -42,7 +43,8 @@ VALIDATION_STUDY_CSV = REPORTS_DIR / "validation_strategy_study.csv"
 MODEL_REPORT_MD = REPORTS_DIR / "model_comparison_report.md"
 DATASET_REPORT_MD = REPORTS_DIR / "dataset_analysis_report.md"
 
-BACKLOG_DB_FILE = BACKLOG_DIR / "fraud_backlog.db"
+# Override with the SHILL_BACKLOG_DB environment variable (e.g. for demos or tests).
+BACKLOG_DB_FILE = Path(os.environ.get("SHILL_BACKLOG_DB", BACKLOG_DIR / "fraud_backlog.db"))
 
 # --------------------------------------------------------------------------- #
 # Dataset (UCI Machine Learning Repository, ID 562)
@@ -134,6 +136,7 @@ FEATURE_DESCRIPTIONS = {
     ),
     "Auction_Duration": "How long the auction lasted (in days).",
     "Class": "0 = normal bidding behaviour; 1 = shill bidding behaviour.",
+    "Auction_Progress": "Share of the auction's duration that has elapsed (live model only).",
 }
 
 CLASS_NAMES = {0: "Normal", 1: "Potential shill bidding"}
@@ -154,6 +157,31 @@ SELECTION_TOLERANCE = 0.005
 # Threshold optimisation: maximise F-beta on out-of-fold training predictions.
 THRESHOLD_BETA = 2.0  # recall weighted twice as heavily as precision
 MIN_PRECISION_FOR_THRESHOLD = 0.80
+
+# --------------------------------------------------------------------------- #
+# Real-time (early-warning) detection
+# --------------------------------------------------------------------------- #
+LIVE_MODEL_BUNDLE_FILE = TRAINED_MODELS_DIR / "live_model.joblib"
+LIVE_RESULTS_FILE = EVALUATION_DIR / "live_results.json"
+LIVE_REPORT_MD = REPORTS_DIR / "live_detection_report.md"
+
+# Clues that can be computed while an auction is still running. Last_Bidding,
+# Auction_Bids and Winning_Ratio need the auction (or other auctions) to have
+# ended, so they are excluded. Auction_Progress (share of the auction's
+# duration elapsed) tells the model how much evidence it has seen so far.
+LIVE_FEATURES = [
+    "Bidder_Tendency",         # bidder history (profile lookup)
+    "Bidding_Ratio",           # bidder's share of the auction's bids so far
+    "Successive_Outbidding",   # self-outbids so far: 0 -> 0, 1 -> 0.5, 2+ -> 1
+    "Early_Bidding",           # time of the bidder's first bid / duration
+    "Starting_Price_Average",  # listing attribute
+    "Auction_Duration",        # listing attribute (days)
+    "Auction_Progress",        # elapsed share of the auction duration
+]
+# Auction progress points at which training snapshots are taken.
+SNAPSHOT_PROGRESS = [0.25, 0.5, 0.75, 1.0]
+LIVE_CANDIDATES = ["dummy", "rule_so", "logreg", "tree", "rf", "extra_trees", "hgb"]
+SIMULATION_SEED = 7
 
 # --------------------------------------------------------------------------- #
 # Backlog

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from dashboard import about, backlog, dataset, detection, overview, performance  # noqa: E402
+from dashboard import about, backlog, dataset, detection, live, overview, performance, simulator  # noqa: E402
 
 st.set_page_config(
     page_title="Shill Bidding Detection",
@@ -29,6 +29,8 @@ pages = [
     st.Page(dataset.render, title="Dataset Explorer", icon=":material/table_chart:", url_path="dataset"),
     st.Page(performance.render, title="Model Performance", icon=":material/insights:", url_path="performance"),
     st.Page(detection.render, title="Fraud Detection", icon=":material/policy:", url_path="detection"),
+    st.Page(live.render, title="Live Monitor", icon=":material/sensors:", url_path="live"),
+    st.Page(simulator.render, title="Auction Simulator", icon=":material/gavel:", url_path="simulator"),
     st.Page(backlog.render, title="Fraud Backlog", icon=":material/inventory:", url_path="backlog"),
     st.Page(about.render, title="About", icon=":material/info:", url_path="about"),
 ]

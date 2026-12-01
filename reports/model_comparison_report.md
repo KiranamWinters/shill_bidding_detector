@@ -1,7 +1,7 @@
 # Model Comparison Report
 
-*Generated automatically by `src/training/train.py` on 2026-11-16T20:36:23. All values are
-measured; nothing is hand-edited.* Model version: `extra_trees-20261116-203623`.
+*Generated automatically by `src/training/train.py` on 2026-11-25T16:11:59. All values are
+measured; nothing is hand-edited.* Model version: `extra_trees-20261125-161159`.
 
 ## 1. Experimental design
 

@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-12-01T21:33:31",
+  "model_version": "live-sim-extra_trees-20261201-213331",
+  "selected_model": "extra_trees",
+  "selected_model_name": "Extra Trees",
+  "threshold": 0.8,
+  "oof_replay_bidders": 4003,
+  "features": [
+    "Bidder_Tendency",
+    "Bidding_Ratio",
+    "Successive_Outbidding",
+    "Early_Bidding",
+    "Starting_Price_Average",
+    "Auction_Duration",
+    "Auction_Progress"
+  ],
+  "train_auctions": 570,
+  "test_auctions": 142,
+  "train_snapshot_rows": 11439,
+  "cv": [
+    {
+      "key": "dummy",
+      "model": "Baseline: majority class",
+      "is_baseline": true,
+      "complexity": 0,
+      "cv_pr_auc_mean": 0.1196,
+      "cv_pr_auc_std": 0.0011
+    },
+    {
+      "key": "rule_so",
+      "model": "Baseline: Successive_Outbidding > 0 rule",
+      "is_baseline": true,
+      "complexity": 0,
+      "cv_pr_auc_mean": 0.5539,
+      "cv_pr_auc_std": 0.0362
+    },
+    {
+      "key": "logreg",
+      "model": "Logistic Regression",
+      "is_baseline": false,
+      "complexity": 1,
+      "cv_pr_auc_mean": 0.9354,
+      "cv_pr_auc_std": 0.0138
+    },
+    {
+      "key": "tree",
+      "model": "Decision Tree",
+      "is_baseline": false,
+      "complexity": 2,
+      "cv_pr_auc_mean": 0.9252,
+      "cv_pr_auc_std": 0.0253
+    },
+    {
+      "key": "rf",
+      "model": "Random Forest",
+      "is_baseline": false,
+      "complexity": 3,
+      "cv_pr_auc_mean": 0.9504,
+      "cv_pr_auc_std": 0.0168
+    },
+    {
+      "key": "extra_trees",
+      "model": "Extra Trees",
+      "is_baseline": false,
+      "complexity": 3,
+      "cv_pr_auc_mean": 0.9517,
+      "cv_pr_auc_std": 0.0133
+    },
+    {
+      "key": "hgb",
+      "model": "HistGradientBoosting",
+      "is_baseline": false,
+      "complexity": 4,
+      "cv_pr_auc_mean": 0.9452,
+      "cv_pr_auc_std": 0.018
+    }
+  ],
+  "stream": {
+    "records": 999,
+    "shill_records": 87,
+    "alerts": 96,
+    "tp": 80,
+    "fp": 16,
+    "fn": 7,
+    "precision": 0.8333333333333334,
+    "recall": 0.9195402298850575,
+    "median_detection_progress": 0.1641,
+    "detected_by": {
+      "25%": 0.7586206896551724,
+      "50%": 0.8850574712643678,
+      "75%": 0.9080459770114943,
+      "100%": 0.9195402298850575
+    },
+    "events": 7732,
+    "bids": 7448,
+    "latency_ms_mean": 25.143673321663037,
+    "latency_ms_p95": 32.65565000328934
+  },
+  "rule_stream": {
+    "records": 999,
+    "shill_records": 87,
+    "alerts": 63,
+    "tp": 48,
+    "fp": 15,
+    "fn": 39,
+    "precision": 0.7619047619047619,
+    "recall": 0.5517241379310345,
+    "median_detection_progress": 0.244865,
+    "detected_by": {
+      "25%": 0.27586206896551724,
+      "50%": 0.4827586206896552,
+      "75%": 0.5172413793103449,
+      "100%": 0.5517241379310345
+    },
+    "events": 7732,
+    "bids": 7448,
+    "latency_ms_mean": 4.987850389376127,
+    "latency_ms_p95": 6.151150009827688
+  },
+  "progress_curve": [
+    {
+      "snapshot": 0.25,
+      "rows": 343,
+      "precision": 0.8205128205128205,
+      "recall": 0.8648648648648649,
+      "f1": 0.8421052631578947,
+      "pr_auc": 0.9161133043696681
+    },
+    {
+      "snapshot": 0.5,
+      "rows": 663,
+      "precision": 0.8470588235294118,
+      "recall": 0.8275862068965517,
+      "f1": 0.8372093023255814,
+      "pr_auc": 0.9394637829066372
+    },
+    {
+      "snapshot": 0.75,
+      "rows": 880,
+      "precision": 0.8536585365853658,
+      "recall": 0.8045977011494253,
+      "f1": 0.8284023668639053,
+      "pr_auc": 0.9467264063219685
+    },
+    {
+      "snapshot": 1.0,
+      "rows": 999,
+      "precision": 0.8518518518518519,
+      "recall": 0.7931034482758621,
+      "f1": 0.8214285714285714,
+      "pr_auc": 0.9492100867907104
+    }
+  ]
+}

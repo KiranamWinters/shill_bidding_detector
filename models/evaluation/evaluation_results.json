@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-16T20:36:23",
-  "model_version": "extra_trees-20261116-203623",
+  "generated_at": "2026-11-25T16:11:59",
+  "model_version": "extra_trees-20261125-161159",
   "selected_model": "extra_trees",
   "selected_model_name": "Extra Trees",
   "selection_rule": "Highest mean auction-grouped CV PR-AUC; models within 0.005 of the best are treated as tied and the simplest tied model is chosen.",

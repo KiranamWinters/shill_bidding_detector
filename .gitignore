@@ -18,3 +18,7 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local backups
+presentation_backup/
+models/synthetic/*.joblib

@@ -12,7 +12,8 @@ from config import settings
 from dashboard.common import STATUS_COLORS, fmt_pct, get_bundle, get_manager, page_header
 
 LIST_COLUMNS = ["backlog_id", "record_id", "auction_id", "bidder_id", "fraud_probability",
-                "prediction_label", "review_status", "model_version", "prediction_timestamp", "updated_at"]
+                "prediction_label", "review_status", "source", "model_version", "prediction_timestamp",
+                "updated_at"]
 
 
 def _case_detail(manager, backlog_id: int) -> None:

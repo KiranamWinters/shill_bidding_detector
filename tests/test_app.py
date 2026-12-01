@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from config import settings
 
-PAGES = ["overview", "dataset", "performance", "detection", "backlog", "about"]
+PAGES = ["overview", "dataset", "performance", "detection", "live", "simulator", "backlog", "about"]
 
 
 @pytest.fixture(autouse=True)

@@ -56,14 +56,17 @@ can breach consumer-protection and fraud law in many jurisdictions.
 6. **Threshold** - chosen on out-of-fold training predictions (F2 with a precision floor), not on the test set.
 7. **Explainability** - permutation importance, model-native importance, SHAP / occlusion for single predictions.
 8. **Backlog** - flagged cases are stored in SQLite with review status, notes and an audit trail.
+9. **Real-time early warning** - a separate live model uses only in-auction clues, scores every bid as it
+   arrives and raises alerts before the auction ends (Live Monitor page, `src/realtime/`).
 """)
     if r:
         st.markdown(f"Selected model: **{r['selected_model_name']}** (threshold {r['threshold']:.2f}).")
 
     st.markdown("""
 ### Limitations
-* **Retrospective features.** Several indicators (last bidding, auction bids, winning ratio) are only known after
-  an auction ends, so this is a post-auction investigation aid, not real-time prevention.
+* **Retrospective main model.** Several indicators (last bidding, auction bids, winning ratio) are only known after
+  an auction ends. Real-time detection uses a separate live model, and its bid stream is *simulated* from the
+  UCI aggregates rather than taken from real bid logs, so live results are an estimate.
 * **Label provenance.** The labels come with the dataset; UCI does not document the labelling procedure on the
   dataset page. If labels were derived from the same behavioural indicators, near-perfect scores partly reflect
   the model reproducing that procedure rather than discovering independent fraud evidence.
